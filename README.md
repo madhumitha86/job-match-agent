@@ -75,6 +75,7 @@ flowchart LR
 | `agent/redact.py` | Removes personal details before anything is sent to the model |
 | `agent/loaders.py` | Reads resumes and job posts in common formats |
 | `scripts/check_private_data.py` | Pre-commit and CI check that blocks private data |
+| `skills/job-match/SKILL.md` | The same method as a Claude skill you can install in Claude.ai or Claude Code |
 | `evals/` | Labelled test set and scoring script |
 | `tests/` | Offline unit tests (no API key needed) |
 
@@ -122,6 +123,26 @@ python -m evals.run_eval --dry-run           # keyword baseline only, no API cal
 | Agent (_model_) | _x%_ | _x%_ | _x_ |
 
 _Fill in the agent row with your own run, and write one or two sentences about where it disagreed with the labels and what you changed. Also report "bullets sent back to fix": it shows the grounding check at work._
+
+## Use it as a Claude skill
+
+The same matching method is also packaged as a [Claude skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) in [`skills/job-match/SKILL.md`](skills/job-match/SKILL.md), so anyone can use it in a Claude chat without running the app: share a resume and some job posts and ask Claude to match them. It scores fit with fixed weights (must-have skills 50%, nice-to-have 15%, seniority 15%, domain 20%), cites the resume line behind every matched skill and tailored bullet, and never invents experience.
+
+**Claude.ai** (Free, Pro, Max, Team and Enterprise plans):
+
+1. Turn on code execution: Settings > Capabilities > "Code execution and file creation".
+2. Download the `skills/job-match` folder and zip it, keeping the folder name `job-match` (the zip must contain `job-match/SKILL.md`).
+3. Go to **Plugins** in the sidebar (claude.ai/plugins), click **Add**, then **Upload plugin**, and choose the zip. If your sidebar shows **Customize** instead, go to Customize > Skills, click **+**, then **Create skill** > **Upload a skill**.
+
+**Claude Code:**
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r skills/job-match ~/.claude/skills/      # for all your projects
+# or, for one project only: cp -r skills/job-match .claude/skills/
+```
+
+Then type `/job-match`, or just ask Claude to compare your resume with some job posts and it loads the skill itself.
 
 ## Tests
 
