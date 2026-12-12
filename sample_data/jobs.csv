@@ -1,0 +1,132 @@
+title,company,location,description
+Junior Data Analyst,Lumen Grocery Co.,Remote,"Lumen Grocery Co. is looking for a junior data analyst to support our store operations team.
+
+What you'll do:
+- Write SQL queries to pull sales and inventory data
+- Build and maintain Tableau dashboards for store managers
+- Present weekly trends to operations stakeholders
+
+Requirements:
+- 1+ years in an analyst role
+- Strong SQL and Excel (pivot tables, XLOOKUP)
+- Experience with Tableau or a similar BI tool
+- Clear written communication
+
+Nice to have:
+- Python (pandas)
+- Retail experience"
+Product Data Analyst,Orbitly,"Hybrid, Austin","Orbitly builds scheduling software for small businesses. Join the product analytics team.
+
+Responsibilities:
+- Design and analyse A/B tests for new features
+- Funnel analysis and cohort analysis of user behaviour
+- Build Looker dashboards for product managers
+
+Requirements:
+- 2+ years of experience in product or data analytics
+- SQL (BigQuery) and Python
+- Solid statistics and experiment design
+- Communicate findings to cross-functional teams
+
+Preferred:
+- dbt
+- Google Analytics (GA4)"
+Analytics Engineer,Tidewater Logistics,Remote,"Tidewater Logistics is hiring an analytics engineer to own our data models.
+
+You will:
+- Build and test data models in dbt on Snowflake
+- Orchestrate data pipelines with Airflow
+- Improve data quality checks across the warehouse
+
+Requirements:
+- 3+ years as an analytics engineer or data engineer
+- Expert SQL and data modeling (star schema)
+- dbt, Airflow and Snowflake in production
+- Git and CI/CD workflows
+
+Nice to have:
+- Python
+- Logistics or supply chain domain knowledge"
+AI Solutions Analyst,Quillstack AI,Remote,"Quillstack AI helps companies put large language models to work. As an AI solutions analyst you will prototype LLM workflows with customers.
+
+What you'll do:
+- Prototype AI agents and LLM workflows in Python
+- Write and test prompts (prompt engineering) and run LLM evaluation on customer data
+- Query customer data with SQL to find automation opportunities
+- Present prototypes to customer stakeholders
+
+Requirements:
+- 1+ years in an analytical or technical role
+- Python and SQL
+- Hands-on experience with LLMs, prompt engineering and evaluation
+- Strong communication
+
+Preferred:
+- RAG and embeddings
+- Streamlit or similar prototyping tools"
+Senior Machine Learning Engineer,Brightpath Learning,Remote (US),"Brightpath Learning builds adaptive tutoring software. We're hiring a senior ML engineer to lead our NLP models.
+
+Responsibilities:
+- Train and ship NLP models with PyTorch
+- Own MLOps: model deployment, monitoring and retraining
+- Run services on Kubernetes in AWS
+- Mentor junior engineers
+
+Requirements:
+- 5+ years of machine learning engineering in production
+- PyTorch, NLP, Python
+- Kubernetes, Docker and AWS
+- MLOps experience
+
+Nice to have:
+- LLMs and RAG
+- Education technology experience"
+Financial Risk Analyst,Fernhill Bank,"On-site, Charlotte","Fernhill Bank's credit risk team is hiring a financial risk analyst.
+
+Responsibilities:
+- Build credit risk models using regression and statistical analysis
+- Prepare regulatory reports (CCAR, Basel III) in Excel and SQL
+- Present risk exposures to senior management
+
+Requirements:
+- 3+ years of credit risk experience in a bank or financial institution
+- Degree in finance, economics or a related field; CFA Level I or higher required
+- Excel, SQL and statistics
+- Knowledge of Basel III and regulatory capital rules
+
+Preferred:
+- Python or R
+- SAS"
+BI Developer,Harbor & Pine Insurance,"Hybrid, Hartford","Harbor & Pine Insurance is looking for a BI developer to build our reporting platform.
+
+What you'll do:
+- Build Power BI reports and DAX measures for underwriting and claims
+- Design data models and ETL processes in Azure
+- Gather requirements from business stakeholders
+
+Requirements:
+- 2+ years of Power BI development
+- Strong SQL and data modeling
+- ETL experience (Azure Data Factory)
+- Azure
+
+Nice to have:
+- Insurance domain knowledge
+- Python"
+LLM Platform Engineer,Cedar Clinic Network,Remote,"Cedar Clinic Network is building internal AI tools for clinicians. You will build the platform our LLM features run on.
+
+Responsibilities:
+- Build retrieval-augmented generation (RAG) services over clinical documents
+- Ship Python services with FastAPI and Docker on AWS
+- Set up LLM evaluation and monitoring
+- Make sure patient data is handled under strict data privacy rules (HIPAA)
+
+Requirements:
+- 4+ years of software or ML engineering
+- Python, FastAPI, Docker, AWS
+- LLMs and RAG in production
+- CI/CD
+
+Nice to have:
+- Healthcare experience
+- Kubernetes"

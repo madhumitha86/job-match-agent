@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks commits that contain private files or personal details.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+python3 scripts/check_private_data.py || exit 1

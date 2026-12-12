@@ -1,0 +1,16 @@
+{"resume": "resume_data_analyst.md", "job_id": "J1", "tier": "strong", "why": "Core analyst skills match; Looker Studio transfers to Tableau."}
+{"resume": "resume_data_analyst.md", "job_id": "J2", "tier": "strong", "why": "SQL on BigQuery, Python, A/B testing and dashboards; slightly under 2 years."}
+{"resume": "resume_data_analyst.md", "job_id": "J3", "tier": "stretch", "why": "Needs 3+ years with dbt, Airflow and Snowflake in production."}
+{"resume": "resume_data_analyst.md", "job_id": "J4", "tier": "strong", "why": "Python, SQL and a hands-on LLM agent project with an eval set."}
+{"resume": "resume_data_analyst.md", "job_id": "J5", "tier": "stretch", "why": "Senior ML engineering role, 5+ years, no PyTorch or MLOps."}
+{"resume": "resume_data_analyst.md", "job_id": "J6", "tier": "stretch", "why": "Keywords match, but it requires 3+ years of bank credit risk and a CFA."}
+{"resume": "resume_data_analyst.md", "job_id": "J7", "tier": "possible", "why": "SQL and dashboard work transfer; no Power BI, Azure or ETL yet."}
+{"resume": "resume_data_analyst.md", "job_id": "J8", "tier": "stretch", "why": "Platform engineering role needing 4+ years and production RAG."}
+{"resume": "resume_ml_engineer.md", "job_id": "J1", "tier": "stretch", "why": "Different, much more junior role with BI tools not on the resume."}
+{"resume": "resume_ml_engineer.md", "job_id": "J2", "tier": "stretch", "why": "Product analytics and experimentation aren't on the resume."}
+{"resume": "resume_ml_engineer.md", "job_id": "J3", "tier": "possible", "why": "Strong engineer with SQL, Git and CI/CD; lacks dbt, Airflow, Snowflake."}
+{"resume": "resume_ml_engineer.md", "job_id": "J4", "tier": "strong", "why": "Deep LLM, prompt and evaluation experience; overqualified but a fit."}
+{"resume": "resume_ml_engineer.md", "job_id": "J5", "tier": "strong", "why": "Matches every requirement, including mentoring."}
+{"resume": "resume_ml_engineer.md", "job_id": "J6", "tier": "stretch", "why": "No finance domain, no CFA."}
+{"resume": "resume_ml_engineer.md", "job_id": "J7", "tier": "stretch", "why": "BI developer role on Power BI and Azure."}
+{"resume": "resume_ml_engineer.md", "job_id": "J8", "tier": "strong", "why": "RAG in healthcare with FastAPI, Docker, AWS and HIPAA work."}

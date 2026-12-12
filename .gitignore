@@ -1,0 +1,33 @@
+# ---- Private data: never committed ----
+# Put your real resume, job posts and trackers in my_data/. Only its README is tracked.
+my_data/*
+!my_data/README.md
+# Documents and spreadsheets anywhere (resumes, CVs, job trackers)
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.pages
+*.xls
+*.xlsx
+*.xlsm
+*.numbers
+# Eval and app outputs can contain resume text
+evals/results/*
+!evals/results/.gitkeep
+outputs/
+*.log
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
