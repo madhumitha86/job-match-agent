@@ -34,7 +34,7 @@ ALLOWED_EMAIL_DOMAINS = re.compile(r"(^|\.)(example\.(com|org|net)|users\.norepl
 PHONE = re.compile(r"(?<![\w.:/-])(?:\+\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?![\w-])")
 FICTIONAL_PHONE = re.compile(r"555[\s.-]?01\d\d")
 API_KEY = re.compile(r"AIza[0-9A-Za-z_-]{35}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{40,}")
-TEXT_SUFFIXES = {".py", ".md", ".txt", ".csv", ".json", ".jsonl", ".toml", ".yml", ".yaml", ".cfg", ".ini", ".html", ""}
+TEXT_SUFFIXES = {".py", ".md", ".example", ".sh", ".env", ".txt", ".csv", ".json", ".jsonl", ".toml", ".yml", ".yaml", ".cfg", ".ini", ".html", ""}
 SKIP_CONTENT = {"scripts/check_private_data.py"}  # this file describes the patterns
 
 

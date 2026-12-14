@@ -18,6 +18,7 @@ This project explores two things: whether an agent can judge fit better than key
 - **Ranks every job by fit** (0-100, strong / possible / stretch) with a short reason, next to a keyword-only score for comparison.
 - **Explains the gaps** and gives a concrete plan for the top ones (a small project, a course, or how to talk about related experience).
 - **Writes tailored resume bullets that can't be invented.** Each bullet must quote the resume line it comes from, and may not name a skill the resume doesn't show. Bullets that fail the check are sent back to the agent as an error, and it rewrites them. The app shows the quote under each bullet.
+- **Finds new jobs and emails you the best ones.** Searches free job APIs, matches the results and sends a digest of only new matches (see [below](#find-new-jobs-and-email-yourself-a-digest)).
 - **Follow-up questions.** "Which skill should I learn first?", "Write a cover letter opening for my top match."
 - **Two model providers.** Gemini (free key, the default) or Claude: switch with one setting, `LLM_PROVIDER`. Gemini retries busy (503) and rate-limit (429) errors with backoff, then falls back to a lighter model.
 - **Reads what you already have:** resume as PDF, Word, Markdown or text; jobs as a CSV or Excel tracker (column names are matched flexibly), JSONL, a folder of text files, or pasted text.
@@ -67,6 +68,7 @@ flowchart LR
 |---|---|
 | `app.py` | Streamlit app: upload or use sample data, ranked results, follow-up chat, report download |
 | `match.py` | Run a match from the terminal |
+| `find_jobs.py` | Search live jobs, match them and email yourself a digest |
 | `agent/agent.py` | The agent loop for Claude (Anthropic Messages API, tool use) |
 | `agent/gemini_agent.py` | The same loop for Gemini (Google Gen AI SDK, function calling) |
 | `agent/tools.py` | Tool definitions and their implementations |
@@ -74,6 +76,8 @@ flowchart LR
 | `agent/grounding.py` | Checks that tailored bullets only use what's on the resume |
 | `agent/redact.py` | Removes personal details before anything is sent to the model |
 | `agent/loaders.py` | Reads resumes and job posts in common formats |
+| `agent/search.py` | Job search through the Remotive and Adzuna APIs, de-duplication, shortlist, jobs already sent |
+| `agent/emailer.py` | Builds the digest (HTML and plain text) and sends it over SMTP |
 | `scripts/check_private_data.py` | Pre-commit and CI check that blocks private data |
 | `skills/job-match/SKILL.md` | The same method as a Claude skill you can install in Claude.ai or Claude Code |
 | `evals/` | Labelled test set and scoring script |
@@ -81,7 +85,7 @@ flowchart LR
 
 ## Tech stack
 
-Python · Gemini API (`gemini-3.8-flash`, function calling) · Claude API (`claude-opus-5-5`, tool use) · Streamlit · pandas · pypdf · python-docx · pytest · GitHub Actions
+Python · Gemini API (`gemini-3.8-flash`, function calling) · Claude API (`claude-opus-5-5`, tool use) · Streamlit · pandas · pypdf · python-docx · pytest · GitHub Actions · Remotive and Adzuna job APIs · SMTP
 
 ## Run it locally
 
@@ -124,6 +128,33 @@ python -m evals.run_eval --dry-run           # keyword baseline only, no API cal
 
 _Fill in the agent row with your own run, and write one or two sentences about where it disagreed with the labels and what you changed. Also report "bullets sent back to fix": it shows the grounding check at work._
 
+## Find new jobs and email yourself a digest
+
+`find_jobs.py` searches live job posts, runs the agent on the best ones and emails you the top matches. It runs when you start it, not on a schedule.
+
+```bash
+python find_jobs.py --resume my_data/resume.pdf --query "data analyst" "analytics engineer"
+python find_jobs.py --resume my_data/resume.pdf --query "data analyst" --where Bangalore --country in
+python find_jobs.py --sample --query "data analyst" --no-email     # try it first: saves the digest to my_data/
+```
+
+1. **Search.** It uses official, free job APIs, with no scraping: [Remotive](https://github.com/remotive-com/remote-jobs-api) for remote jobs (no key needed) and, if you add a free key from [Adzuna](https://developer.adzuna.com/), jobs by country and city. Duplicates are removed. Every job in the email links back to its source.
+2. **Shortlist.** Jobs are pre-ranked by keyword match, and only the top 8 (`--top`) go to the agent, which keeps the free Gemini quota low.
+3. **Match.** The agent scores each one exactly as in the app, including the grounding check on bullets.
+4. **Email.** Jobs scoring 50 or more (`--min-score`) are emailed with the score, the reason, the gaps and three tailored bullets. Jobs you've already been sent are remembered in `my_data/seen_jobs.json`, so the next email only has new ones.
+
+**Email setup (Gmail):** turn on 2-Step Verification, create an [app password](https://myaccount.google.com/apppasswords), and put it in `.env`. Never use your normal password, and never commit `.env`:
+
+```
+SMTP_USER=you@example.com
+SMTP_PASSWORD=your-16-character-app-password
+EMAIL_TO=you@example.com
+```
+
+**Or run it from GitHub:** the **Find jobs and email me** workflow on the Actions tab runs only when you click **Run workflow**. It reads your settings from repository secrets (listed at the top of `.github/workflows/find-jobs.yml`). Your resume goes in the `RESUME_B64` secret as base64 (`base64 -i my_data/resume.pdf` on a Mac, `base64 -w0 my_data/resume.pdf` on Linux), never as a file in the repo. The script prints only counts, so nothing personal appears in the public log.
+
+Remotive's terms ask for no more than about four searches a day, and its listings are 24 hours old. Adzuna's descriptions are short snippets, so its scores are rougher.
+
 ## Use it as a Claude skill
 
 The same matching method is also packaged as a [Claude skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) in [`skills/job-match/SKILL.md`](skills/job-match/SKILL.md), so anyone can use it in a Claude chat without running the app: share a resume and some job posts and ask Claude to match them. It scores fit with fixed weights (must-have skills 50%, nice-to-have 15%, seniority 15%, domain 20%), cites the resume line behind every matched skill and tailored bullet, and never invents experience.
@@ -151,13 +182,14 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests use fake Claude and Gemini clients, so they run without an API key: redaction, the private-data check (including a check that the repo itself passes), skill matching, the grounding check, loaders, each tool, both agent loops, Gemini retries and fallback, and the eval maths. GitHub Actions runs them, and the privacy check, on every push.
+The tests use fake Claude and Gemini clients, so they run without an API key: redaction, the private-data check (including a check that the repo itself passes), skill matching, the grounding check, loaders, each tool, both agent loops, Gemini retries and fallback, job search parsing and de-duplication, the email digest, and the eval maths. GitHub Actions runs them, and the privacy check, on every push.
 
 ## What I'd do next
 
 - Grow the labelled set with more resumes and roles, and have a second person label it to measure agreement.
 - Replace the hand-made skills dictionary with an embedding-based matcher, and measure whether it beats the keyword baseline on its own.
 - Read job posts straight from a URL.
+- Let the agent choose the search terms itself from the resume.
 - Track applications and outcomes over time to learn which fit scores actually lead to interviews.
 
 ## License

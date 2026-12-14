@@ -1,0 +1,47 @@
+name: Find jobs and email me
+
+# Runs only when you click "Run workflow" on the Actions tab (no schedule).
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   GEMINI_API_KEY, SMTP_USER, SMTP_PASSWORD, EMAIL_TO, RESUME_B64 (your resume file, base64-encoded),
+#   RESUME_FILENAME (e.g. resume.pdf), and optionally ADZUNA_APP_ID, ADZUNA_APP_KEY.
+# The script prints counts only, so nothing personal appears in this public log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "What to search for, comma-separated"
+        default: "data analyst, analytics engineer"
+      where:
+        description: "City or region (Adzuna only, optional)"
+        default: ""
+
+jobs:
+  find-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Remember jobs already sent
+        uses: actions/cache@v4
+        with:
+          path: my_data/seen_jobs.json
+          key: seen-jobs-${{ github.run_id }}
+          restore-keys: seen-jobs-
+      - name: Search, match and email
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          RESUME_B64: ${{ secrets.RESUME_B64 }}
+          RESUME_FILENAME: ${{ secrets.RESUME_FILENAME }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          JOB_QUERIES: ${{ inputs.queries }}
+          JOB_WHERE: ${{ inputs.where }}
+        run: python find_jobs.py
